@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern Attendance Management System - Track and manage student attendance efficiently">
+    <title>AttendX - Attendance Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-fingerprint"></i>
+                <span>Attend<span class="accent">X</span></span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-link active" data-page="dashboard" id="nav-dashboard"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+            <li><a href="#" class="nav-link" data-page="students" id="nav-students"><i class="fas fa-user-graduate"></i><span>Students</span></a></li>
+            <li><a href="#" class="nav-link" data-page="attendance" id="nav-attendance"><i class="fas fa-clipboard-check"></i><span>Mark Attendance</span></a></li>
+            <li><a href="#" class="nav-link" data-page="records" id="nav-records"><i class="fas fa-history"></i><span>Records</span></a></li>
+            <li><a href="#" class="nav-link" data-page="reports" id="nav-reports"><i class="fas fa-chart-pie"></i><span>Reports</span></a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="avatar"><i class="fas fa-user-shield"></i></div>
+                <div><p class="user-name">Admin</p><p class="user-role">Manager</p></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search students..." id="globalSearch">
+            </div>
+            <div class="topbar-right">
+                <span class="date-display" id="dateDisplay"></span>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <section class="page active" id="page-dashboard">
+            <div class="page-header"><h1>Dashboard</h1><p>Overview of attendance statistics</p></div>
+            <div class="stats-grid">
+                <div class="stat-card" id="stat-total"><div class="stat-icon blue"><i class="fas fa-users"></i></div><div class="stat-info"><h3 id="totalStudents">0</h3><p>Total Students</p></div></div>
+                <div class="stat-card" id="stat-present"><div class="stat-icon green"><i class="fas fa-user-check"></i></div><div class="stat-info"><h3 id="presentToday">0</h3><p>Present Today</p></div></div>
+                <div class="stat-card" id="stat-absent"><div class="stat-icon red"><i class="fas fa-user-times"></i></div><div class="stat-info"><h3 id="absentToday">0</h3><p>Absent Today</p></div></div>
+                <div class="stat-card" id="stat-rate"><div class="stat-icon purple"><i class="fas fa-percentage"></i></div><div class="stat-info"><h3 id="attendanceRate">0%</h3><p>Attendance Rate</p></div></div>
+            </div>
+            <div class="dashboard-grid">
+                <div class="card chart-card"><div class="card-header"><h2>Weekly Attendance</h2></div><div class="chart-container"><canvas id="weeklyChart"></canvas></div></div>
+                <div class="card"><div class="card-header"><h2>Recent Activity</h2></div><div class="activity-list" id="activityList"></div></div>
+            </div>
+        </section>
+
+        <!-- Students Page -->
+        <section class="page" id="page-students">
+            <div class="page-header"><h1>Student Management</h1><p>Add and manage students</p><button class="btn btn-primary" id="addStudentBtn"><i class="fas fa-plus"></i> Add Student</button></div>
+            <div class="card"><div class="table-responsive"><table class="data-table" id="studentsTable"><thead><tr><th>ID</th><th>Name</th><th>Class</th><th>Roll No</th><th>Email</th><th>Actions</th></tr></thead><tbody id="studentsTableBody"></tbody></table></div><p class="empty-state" id="noStudents"><i class="fas fa-user-plus"></i><br>No students added yet. Click "Add Student" to begin.</p></div>
+        </section>
+
+        <!-- Mark Attendance Page -->
+        <section class="page" id="page-attendance">
+            <div class="page-header"><h1>Mark Attendance</h1><p>Record daily attendance</p></div>
+            <div class="attendance-controls">
+                <div class="control-group"><label>Date</label><input type="date" id="attendanceDate" class="input"></div>
+                <div class="control-group"><label>Class</label><select id="attendanceClass" class="input"><option value="all">All Classes</option></select></div>
+                <button class="btn btn-primary" id="markAllPresent"><i class="fas fa-check-double"></i> Mark All Present</button>
+                <button class="btn btn-success" id="saveAttendance"><i class="fas fa-save"></i> Save Attendance</button>
+            </div>
+            <div class="card"><div class="attendance-list" id="attendanceList"></div><p class="empty-state" id="noAttendance"><i class="fas fa-clipboard"></i><br>No students to show. Add students first.</p></div>
+        </section>
+
+        <!-- Records Page -->
+        <section class="page" id="page-records">
+            <div class="page-header"><h1>Attendance Records</h1><p>View past attendance data</p></div>
+            <div class="filter-controls">
+                <div class="control-group"><label>From</label><input type="date" id="recordFrom" class="input"></div>
+                <div class="control-group"><label>To</label><input type="date" id="recordTo" class="input"></div>
+                <div class="control-group"><label>Class</label><select id="recordClass" class="input"><option value="all">All Classes</option></select></div>
+                <button class="btn btn-primary" id="filterRecords"><i class="fas fa-filter"></i> Filter</button>
+            </div>
+            <div class="card"><div class="table-responsive"><table class="data-table"><thead><tr><th>Date</th><th>Student</th><th>Class</th><th>Status</th></tr></thead><tbody id="recordsTableBody"></tbody></table></div><p class="empty-state" id="noRecords"><i class="fas fa-folder-open"></i><br>No records found.</p></div>
+        </section>
+
+        <!-- Reports Page -->
+        <section class="page" id="page-reports">
+            <div class="page-header"><h1>Reports & Analytics</h1><p>Detailed attendance insights</p></div>
+            <div class="reports-grid">
+                <div class="card chart-card"><div class="card-header"><h2>Monthly Overview</h2></div><div class="chart-container"><canvas id="monthlyChart"></canvas></div></div>
+                <div class="card chart-card"><div class="card-header"><h2>Class-wise Attendance</h2></div><div class="chart-container"><canvas id="classChart"></canvas></div></div>
+                <div class="card"><div class="card-header"><h2>Top Attendees</h2></div><div id="topAttendees" class="top-list"></div></div>
+                <div class="card"><div class="card-header"><h2>Low Attendance Alerts</h2></div><div id="lowAttendance" class="top-list"></div></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="studentModal">
+            <div class="modal-header"><h2 id="modalTitle">Add Student</h2><button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button></div>
+            <form id="studentForm">
+                <div class="form-grid">
+                    <div class="form-group"><label>Full Name</label><input type="text" id="studentName" class="input" required placeholder="Enter full name"></div>
+                    <div class="form-group"><label>Class</label><input type="text" id="studentClass" class="input" required placeholder="e.g. 10-A"></div>
+                    <div class="form-group"><label>Roll Number</label><input type="text" id="studentRoll" class="input" required placeholder="e.g. 101"></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="studentEmail" class="input" placeholder="student@email.com"></div>
+                </div>
+                <div class="form-actions"><button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button><button type="submit" class="btn btn-primary" id="saveStudentBtn">Save Student</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
